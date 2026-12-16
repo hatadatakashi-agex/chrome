@@ -19,11 +19,17 @@
 
 枠は、**上から順に、1つずつ**実行してください。実行したら、終わるまで待ってから、次に進みます。
 
+![コピー、右クリック、Enterの流れ](img/fig3_paste.jpg)
+
 ### 黒い画面（管理者のPowerShell）の開きかた
 
 1. 画面の左下にあるWindowsのマーク（スタート）を、**右クリック**します
 2. 「ターミナル（管理者）」または「Windows PowerShell（管理者）」を選びます
 3. 「このアプリがデバイスに変更を加えることを許可しますか？」と出たら、「はい」を押します
+
+![スタートを右クリックして、ターミナル（管理者）を選ぶ](img/fig1_start_menu.jpg)
+
+![「はい」を押す](img/fig2_uac.jpg)
 
 ### 管理者になっているかの確認
 
@@ -62,6 +68,10 @@ Chromeが2つ（バージョンが違うもの）出てきたら、それが不�
 ```powershell
 Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall","HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall" | Get-ItemProperty | Where-Object { $_.DisplayName -eq "Google Chrome" } | Select-Object PSChildName,DisplayVersion
 ```
+
+実行すると、次のように表示されます（例）。
+
+![Chromeが2つ表示される例](img/fig4_two_chromes.jpg)
 
 **2-2：実際に入っているChromeのバージョン**
 
@@ -137,6 +147,10 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\Desktop\logs" | Out-Null; 
 【写真】最初に確認した古いバージョン（137で始まる数字）より、**大きい数字** が出ていれば成功です。
 
 最後に、Chromeを開いて、ブックマークが残っていることを確認してください。
+
+成功したときの画面の例です。
+
+![成功したときの画面の例](img/fig5_success.jpg)
 
 ---
 
