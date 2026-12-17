@@ -63,17 +63,19 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\Desktop\chrome_backup" | O
 
 **2-1：登録されているChrome**
 
-Chromeが2つ（バージョンが違うもの）出てきたら、それが不具合の原因の可能性があります。
+Chromeが2つ（バージョンが違うもの）出てきたら、それが不具合の原因の可能性があります。1つだけのときも、そのまま次に進んでください。
 
 ```powershell
 Get-ChildItem "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall","HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall" | Get-ItemProperty | Where-Object { $_.DisplayName -eq "Google Chrome" } | Select-Object PSChildName,DisplayVersion
 ```
 
-実行すると、次のように表示されます（例）。
+実行すると、次のように表示されます（例です。数字や行の数は、パソコンによって違います）。
 
 ![Chromeが2つ表示される例](img/fig4_two_chromes.jpg)
 
 **2-2：実際に入っているChromeのバージョン**
+
+この数字は、手順8で比べるので、写真に残してください。「見つかりません」のようなエラーが出たときは、その場所にChromeが入っていないということです。そのまま次に進んでください。
 
 ```powershell
 (Get-Item "C:\Program Files\Google\Chrome\Application\chrome.exe").VersionInfo.ProductVersion
@@ -144,11 +146,11 @@ New-Item -ItemType Directory -Force "$env:USERPROFILE\Desktop\logs" | Out-Null; 
 (Get-Item "C:\Program Files\Google\Chrome\Application\chrome.exe").VersionInfo.ProductVersion
 ```
 
-【写真】最初に確認した古いバージョン（137で始まる数字）より、**大きい数字** が出ていれば成功です。
+【写真】手順2-2で確認したバージョンより、**大きい数字** が出ていれば成功です（手順2-2でエラーが出た方は、数字が表示されれば成功です）。
 
 最後に、Chromeを開いて、ブックマークが残っていることを確認してください。
 
-成功したときの画面の例です。
+成功したときの画面の例です（数字は、パソコンや日によって違います）。
 
 ![成功したときの画面の例](img/fig5_success.jpg)
 
